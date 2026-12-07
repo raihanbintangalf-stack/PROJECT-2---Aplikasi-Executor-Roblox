@@ -13,11 +13,53 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <!-- ==================== COLLAGE BACKGROUND (Scrapbook) ==================== -->
+  <div class="collage-bg" aria-hidden="true">
+    <div class="collage-photo" style="--x: 4vw; --y: 12vh; --w: 220px; --h: 170px; --r: -10deg;"></div>
+    <div class="collage-photo" style="--x: 28vw; --y: 6vh; --w: 180px; --h: 140px; --r: 6deg;"></div>
+    <div class="collage-photo" style="--x: 52vw; --y: 14vh; --w: 240px; --h: 190px; --r: -4deg;"></div>
+    <div class="collage-photo" style="--x: 78vw; --y: 20vh; --w: 160px; --h: 130px; --r: 12deg;"></div>
+    <div class="collage-photo" style="--x: 10vw; --y: 42vh; --w: 200px; --h: 160px; --r: 8deg;"></div>
+    <div class="collage-photo" style="--x: 40vw; --y: 38vh; --w: 260px; --h: 200px; --r: -7deg;"></div>
+    <div class="collage-photo" style="--x: 70vw; --y: 45vh; --w: 190px; --h: 150px; --r: 5deg;"></div>
+    <div class="collage-photo" style="--x: 5vw; --y: 68vh; --w: 170px; --h: 140px; --r: -6deg;"></div>
+    <div class="collage-photo" style="--x: 32vw; --y: 72vh; --w: 230px; --h: 180px; --r: 9deg;"></div>
+    <div class="collage-photo" style="--x: 60vw; --y: 78vh; --w: 210px; --h: 170px; --r: -3deg;"></div>
+    <div class="collage-photo" style="--x: 85vw; --y: 70vh; --w: 150px; --h: 120px; --r: 11deg;"></div>
+    <div class="collage-photo" style="--x: 50vw; --y: 85vh; --w: 200px; --h: 160px; --r: -5deg;"></div>
+    <div class="collage-photo" style="--x: 20vw; --y: 88vh; --w: 160px; --h: 130px; --r: 4deg;"></div>
+    <div class="collage-photo" style="--x: 72vw; --y: 92vh; --w: 180px; --h: 140px; --r: -9deg;"></div>
+    <div class="collage-photo" style="--x: 45vw; --y: 5vh; --w: 140px; --h: 110px; --r: 3deg;"></div>
+  </div>
+
+  <!-- ==================== PRANK GATE / FAKE ERROR SCREEN ==================== -->
+  <div id="prank-gate" class="prank-gate">
+    <div class="prank-card">
+      <div class="prank-stage" id="prank-stage-error">
+        <div class="error-icon">⚠</div>
+        <div class="error-code">ERROR 403</div>
+        <div class="error-title">AKSES DITOLAK</div>
+        <p class="error-msg">Halaman ini khusus untuk Clara Febiana. Akses ditolak untuk sembarang orang.</p>
+        <button class="btn-ok" id="btn-ok">OK</button>
+      </div>
+
+      <div class="prank-stage" id="prank-stage-verify" style="display: none;">
+        <div class="verify-icon">🔐</div>
+        <h2 class="verify-title">Verifikasi Keamanan</h2>
+        <p class="verify-instr">Jawab pertanyaan berikut untuk membuka akses halaman ini.</p>
+        <p class="verify-question">Siapa nama lengkap pacar tercintamu?</p>
+        <input type="text" id="verify-input" class="verify-input" placeholder="Masukkan nama lengkap..." />
+        <button class="btn-verify" id="btn-verify">Verifikasi / Masuk</button>
+        <p class="verify-msg" id="verify-msg" style="display: none;"></p>
+      </div>
+    </div>
+  </div>
+
   <div id="lock-screen" class="lock-screen">
     <div class="lock-content">
       <div class="lock-header">
-        <h1 class="lock-title">Untukmu,<br><span class="highlight">Hari Spesial</span></h1>
-        <p class="lock-subtitle">Masukkan PIN untuk membuka kenangan kami</p>
+        <h1 class="lock-title">Untukmu, Adek<br><span class="highlight">Hari Spesial</span></h1>
+        <p class="lock-subtitle">Masukkan PIN untuk membuka kenangan kita, Clara</p>
       </div>
       <div class="pin-display">
         <div class="pin-dot" id="pin-dot-1"></div>
@@ -43,11 +85,13 @@
       <p class="lock-error" id="lock-error" style="display: none;">PIN salah, coba lagi</p>
     </div>
   </div>
-  <audio id="bg-music" src="assets/lagu.mp3" loop></audio>
+  <audio id="bg-music" src="assets/lagu.mp3/laguawal.mp3" loop></audio>
   <main id="main-content" class="main-content" style="display: none; opacity: 0;">
     <div class="floating-player" aria-label="Pemutar musik vinyl">
       <div class="vinyl-record" id="vinyl" role="button" tabindex="0" aria-pressed="false">
-        <div class="vinyl-label"></div>
+        <div class="vinyl-label">
+        <img src="" alt="Foto kami" class="vinyl-photo" />
+      </div>
         <div class="vinyl-needle"></div>
       </div>
       <button class="btn-play-pause" id="btn-play-pause" title="Play/Pause Musik">
@@ -57,8 +101,8 @@
     </div>
     <header class="hero">
       <div class="hero-content">
-        <h2 class="hero-title">Selamat Ulang Tahun,<br>Cintaku 🤍</h2>
-        <p class="hero-subtitle">Kumpulan kenangan indah kita dalam satu scrapbook digital</p>
+        <h2 class="hero-title">Selamat Ulang Tahun, Adek 🤍</h2>
+        <p class="hero-subtitle">Kumpulan kenangan indah kita dalam satu scrapbook digital untuk Clara</p>
       </div>
     </header>
     <section class="scrapbook" aria-label="Galeri kenangan">
@@ -68,10 +112,10 @@
           <div class="polaroid-inner">
             <div class="polaroid-front">
               <img src="https://placehold.co/300x400/d97757/faf6f0?text=Kenangan+1" alt="Kenangan 1" />
-              <div class="polaroid-caption">Hari pertama kita</div>
+              <div class="polaroid-caption">Hari pertama kita, Adek</div>
             </div>
             <div class="polaroid-back">
-              <p class="memory-text">Itu hari ketika segalanya berubah. Senyummu saat pertama kali bertemu masih terpaku dalam ingatanku.</p>
+              <p class="memory-text">Itu hari ketika segalanya berubah. Senyum Clara saat pertama kali bertemu masih terpaku dalam ingatanku.</p>
               <p class="memory-date">14.02.2024</p>
             </div>
           </div>
@@ -80,10 +124,10 @@
           <div class="polaroid-inner">
             <div class="polaroid-front">
               <img src="https://placehold.co/300x400/eab308/1c1917?text=Kenangan+2" alt="Kenangan 2" />
-              <div class="polaroid-caption">Petualangan akhir pekan</div>
+              <div class="polaroid-caption">Petualangan akhir pekan bersama Adek</div>
             </div>
             <div class="polaroid-back">
-              <p class="memory-text">Kemeja kotak-kotak dan kopi pagi di kampung. Semua terasa seperti dalam film.</p>
+              <p class="memory-text">Kemeja kotak-kotak dan kopi pagi di kampung. Semua terasa seperti dalam film dengan Clara di sisi ku.</p>
               <p class="memory-date">05.05.2024</p>
             </div>
           </div>
@@ -95,7 +139,7 @@
               <div class="polaroid-caption">Maling waktu di malam minggu</div>
             </div>
             <div class="polaroid-back">
-              <p class="memory-text">Menonton film sambil menikmati cokelat panas. Kamu yang tertidur di pundakku.</p>
+              <p class="memory-text">Menonton film sambil menikmati cokelat panas. Clara yang tertidur di pundakku, Adek yang selalu aku jaga.</p>
               <p class="memory-date">12.08.2024</p>
             </div>
           </div>
@@ -104,13 +148,59 @@
           <div class="polaroid-inner">
             <div class="polaroid-front">
               <img src="https://placehold.co/300x400/d97757/faf6f0?text=Kenangan+4" alt="Kenangan 4" />
-              <div class="polaroid-caption">Surprise untukmu hari ini</div>
+              <div class="polaroid-caption">Surprise untuk Adek hari ini</div>
             </div>
             <div class="polaroid-back">
-              <p class="memory-text">Semua ini untukmu. Terima kasih telah ada dalam hidupku.</p>
+              <p class="memory-text">Semua ini untukmu, Clara. Terima kasih telah ada dalam hidupku.</p>
               <p class="memory-date">14.02.2025</p>
             </div>
           </div>
+        </div>
+      </div>
+      <button class="btn-lanjut-kuis" id="btn-lanjut-kuis">Lanjut ke kuis →</button>
+    </section>
+    <!-- ==================== BABAK 3: MEMORY QUEST ==================== -->
+    <section id="babak3-quiz" class="babak-section" style="display: none;">
+      <div class="quiz-container">
+        <div class="quiz-header">
+          <h2 class="quiz-title">Seberapa Kenal Kita?</h2>
+          <div class="quiz-progress">Pertanyaan <span id="q-current">1</span> dari <span id="q-total">4</span></div>
+          <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+        <div class="quiz-card" id="quiz-card">
+          <div class="question-text" id="question-text"></div>
+          <div class="options" id="options-container"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+        <div class="quiz-complete" id="quiz-complete" style="display: none;">
+          <div class="confetti" id="confetti"></div>
+          <h2 class="complete-title">Quest Selesai! 🎉</h2>
+          <p class="complete-sub">Kamu benar-benar mengenal Clara. Lanjut ke hadiah di bawahnya ya, Adek~</p>
+          <button class="btn-scroll-next" id="btn-scroll-next">Buka Amplop Surat →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BABAK 4: AMPLOP & VOUCHER ==================== -->
+    <section id="babak4-envelope" class="babak-section" style="display: none;">
+      <div class="envelope-container">
+        <div class="envelope-wrapper">
+          <div class="envelope" id="envelope">
+            <div class="envelope-front">
+              <div class="wax-seal"></div>
+              <div class="envelope-text">Untuk Clara</div>
+            </div>
+            <div class="envelope-back" id="envelope-back" style="display: none;">
+              <div class="letter-paper">
+                <div class="letter-content" id="letter-content"></div>
+              </div>
+            </div>
+          </div>
+          <p class="envelope-hint">Klik amplop untuk membuka surat</p>
+        </div>
+        <div class="voucher-section">
+          <h2 class="voucher-title">Voucher Kado Digital</h2>
+          <div class="vouchers" id="vouchers"></div>
         </div>
       </div>
     </section>

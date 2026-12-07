@@ -174,6 +174,8 @@ body {
 .main-content {
   min-height: 100vh;
   padding: 2rem;
+  position: relative;
+  z-index: 1;
 }
 
 /* Floating Vinyl Player */
@@ -431,5 +433,812 @@ body {
   .polaroid-card {
     width: 100%;
     max-width: 280px;
+  }
+}
+/* ==================== BABAK 3: MEMORY QUEST ==================== */
+.babak-section {
+  padding: 4rem 1rem;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.quiz-container {
+  background: var(--text-cream);
+  border-radius: 20px 20px 40px 20px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
+  border: 2px solid rgba(217, 119, 87, 0.2);
+}
+
+.quiz-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.quiz-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  color: var(--text-dark);
+  margin-bottom: 1rem;
+}
+
+.quiz-progress {
+  font-family: var(--font-mono);
+  color: var(--accent-terracotta);
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.progress-bar {
+  height: 8px;
+  background: rgba(217, 119, 87, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent-gold);
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+.quiz-card {
+  background: var(--bg-cream);
+  border-radius: 16px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border: 2px dashed rgba(217, 119, 87, 0.3);
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.question-text {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  width: 100%;
+  max-width: 400px;
+}
+
+.option-btn {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  border: 2px solid var(--accent-terracotta);
+  border-radius: 12px;
+  background: rgba(217, 119, 87, 0.1);
+  color: var(--text-dark);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  text-align: left;
+}
+
+.option-btn:hover:not(.disabled) {
+  background: var(--accent-terracotta);
+  color: var(--text-cream);
+  transform: translateX(5px);
+}
+
+.option-btn.correct {
+  background: #EAB308;
+  color: var(--bg-dark);
+  border-color: #EAB308;
+}
+
+.option-btn.wrong {
+  background: rgba(217, 119, 87, 0.2);
+  border-color: var(--accent-terracotta);
+}
+
+.option-btn.disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.quiz-feedback {
+  margin-top: 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  min-height: 1.2rem;
+  display: none;
+}
+
+.quiz-feedback.show {
+  display: block;
+  color: var(--accent-terracotta);
+  font-weight: 600;
+  animation: feedbackPop 0.4s ease;
+}
+
+@keyframes feedbackPop {
+  0% { transform: scale(0.9); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.quiz-complete {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.confetti {
+  position: relative;
+  height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.confetti::after {
+  content: "🎊";
+  font-size: 3rem;
+  animation: confettiFloat 3s ease-in-out infinite;
+}
+
+@keyframes confettiFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes confettiFall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(120px) rotate(720deg); opacity: 0; }
+}
+
+.complete-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  color: var(--accent-terracotta);
+  margin-bottom: 1rem;
+}
+
+.complete-sub {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.btn-scroll-next {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 50px;
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  box-shadow: 0 4px 16px rgba(234, 179, 8, 0.3);
+}
+
+.btn-scroll-next:hover {
+  background: #d4a305;
+  transform: translateY(-3px);
+}
+/* ==================== BABAK 4: AMPLOP & VOUCHER ==================== */
+.envelope-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3rem;
+  padding-bottom: 4rem;
+}
+
+.envelope-wrapper {
+  perspective: 1000px;
+}
+
+.envelope {
+  width: 220px;
+  height: 140px;
+  position: relative;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.envelope.opening {
+  animation: envelopeOpen 0.8s ease forwards;
+}
+
+.envelope-front,
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: var(--accent-terracotta);
+  border-radius: 12px 12px 40px 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(217, 119, 87, 0.3);
+  transition: var(--transition-smooth);
+}
+
+.envelope-front {
+  z-index: 2;
+}
+
+.envelope-front .wax-seal {
+  width: 40px;
+  height: 40px;
+  background: var(--bg-dark);
+  border-radius: 50%;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.envelope-front .wax-seal::after {
+  content: "❤";
+  position: absolute;
+  inset: 0;
+  color: var(--accent-gold);
+  font-family: var(--font-mono);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.envelope-front .envelope-text {
+  font-family: var(--font-mono);
+  color: var(--bg-dark);
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+.envelope-back {
+  transform: rotateX(180deg);
+  background: var(--bg-cream);
+  padding: 1.5rem;
+  display: none;
+}
+
+.letter-paper {
+  width: 100%;
+  height: 220px;
+  background: var(--text-cream);
+  border-radius: 12px;
+  padding: 1.5rem;
+  overflow-y: auto;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05);
+  border: 1px dashed rgba(217, 119, 87, 0.3);
+}
+
+.letter-content {
+  font-family: var(--font-body);
+  color: var(--text-dark);
+  font-size: 1rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.envelope-hint {
+  font-family: var(--font-mono);
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.voucher-section {
+  width: 100%;
+}
+
+.voucher-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  color: var(--text-dark);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.vouchers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.voucher-card {
+  width: 260px;
+  background: var(--bg-cream);
+  border: 2px dashed var(--accent-terracotta);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-fast);
+  cursor: pointer;
+}
+
+.voucher-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-gold);
+}
+
+.voucher-card::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  height: 20px;
+  background: repeating-linear-gradient(
+    var(--accent-terracotta) 0,
+    var(--accent-terracotta) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  z-index: 0;
+}
+
+.voucher-card-content {
+  position: relative;
+  z-index: 1;
+}
+
+.voucher-code {
+  font-family: var(--font-mono);
+  color: var(--accent-terracotta);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.voucher-title-text {
+  font-family: var(--font-title);
+  color: var(--text-dark);
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.voucher-desc {
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.voucher-expiry {
+  font-family: var(--font-mono);
+  color: var(--text-light);
+  font-size: 0.8rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.btn-claim {
+  width: 100%;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+  font-family: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-claim:hover {
+  background: #d4a305;
+}
+
+.btn-claim.claimed {
+  background: var(--text-muted);
+  cursor: default;
+}
+
+.voucher-card.claimed {
+  opacity: 0.6;
+  border-style: solid;
+  border-color: var(--text-muted);
+}
+
+.claim-stamp {
+  font-family: var(--font-mono);
+  color: var(--accent-gold);
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-top: 1rem;
+  display: block;
+  animation: stampPop 0.5s ease;
+}
+
+@keyframes stampPop {
+  0% { transform: scale(0); }
+  100% { transform: scale(1); }
+}
+
+.claim-message {
+  margin-top: 1rem;
+  font-family: var(--font-body);
+  color: var(--accent-terracotta);
+  font-weight: 600;
+  font-size: 0.9rem;
+  animation: messageFade 0.5s ease;
+}
+
+@keyframes messageFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes envelopeOpen {
+  0% { transform: rotateX(0); }
+  100% { transform: rotateX(120deg); }
+}
+
+/* ==================== RESPONSIVITAS BABAK 3 & 4 ==================== */
+@media (max-width: 768px) {
+  .quiz-container {
+    padding: 2rem 1.5rem;
+  }
+  .envelope {
+    width: 200px;
+    height: 120px;
+  }
+  .voucher-card {
+    width: 100%;
+    max-width: 280px;
+  }
+  .letter-paper {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .option-btn {
+    font-size: 0.9rem;
+    padding: 0.85rem 1rem;
+  }
+  .babak-section {
+    padding: 3rem 1rem;
+  }
+}
+
+/* ==================== VINYL PHOTO ==================== */
+.vinyl-photo {
+  width: 60%;
+  height: 60%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--bg-dark);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.4);
+}
+
+/* ==================== TOMBOL LANJUT KUIS ==================== */
+.btn-lanjut-kuis {
+  display: block;
+  margin: 3rem auto 0;
+  padding: 1rem 2.5rem;
+  border: none;
+  border-radius: 50px;
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  box-shadow: 0 4px 16px rgba(234, 179, 8, 0.3);
+}
+
+.btn-lanjut-kuis:hover {
+  background: #d4a305;
+  transform: translateY(-3px);
+}
+
+.btn-lanjut-kuis:active {
+  transform: translateY(0);
+}
+
+/* ==================== PRANK GATE / FAKE ERROR SCREEN ==================== */
+.prank-gate {
+  position: fixed;
+  inset: 0;
+  background-color: var(--bg-dark);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+}
+
+.prank-card {
+  background: rgba(28, 25, 23, 0.95);
+  border: 3px solid var(--accent-terracotta);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.prank-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent-terracotta) 0,
+    var(--accent-terracotta) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+.prank-stage {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.prank-stage.hidden {
+  opacity: 0;
+  transform: scale(0.95);
+  pointer-events: none;
+}
+
+.error-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: block;
+  animation: blinkAlert 1.2s infinite alternate;
+}
+
+@keyframes blinkAlert {
+  0% { opacity: 1; }
+  100% { opacity: 0.4; }
+}
+
+.error-code {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.25rem;
+  letter-spacing: 2px;
+}
+
+.error-title {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--text-cream);
+  margin-bottom: 1rem;
+}
+
+.error-msg {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+.btn-ok {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 50px;
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  box-shadow: 0 4px 16px rgba(234, 179, 8, 0.3);
+}
+
+.btn-ok:hover {
+  background: #d4a305;
+  transform: translateY(-2px);
+}
+
+/* Verifikasi Stage */
+.verify-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.verify-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  color: var(--text-cream);
+  margin-bottom: 0.5rem;
+}
+
+.verify-instr {
+  color: var(--text-light);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.verify-question {
+  color: var(--text-cream);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.verify-input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid var(--accent-terracotta);
+  border-radius: 12px;
+  background: rgba(250, 246, 240, 0.1);
+  color: var(--text-cream);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+  box-sizing: border-box;
+}
+
+.verify-input:focus {
+  outline: none;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.2);
+}
+
+.btn-verify {
+  width: 100%;
+  padding: 1rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.btn-verify:hover {
+  background: #d4a305;
+}
+
+.verify-msg {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  min-height: 1.2rem;
+}
+
+.verify-msg.error {
+  color: #ff6b6b;
+  font-weight: 700;
+  animation: shake 0.5s ease;
+}
+
+.verify-msg.success {
+  color: var(--accent-gold);
+  font-weight: 700;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.verify-input.shake {
+  animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* ==================== RESPONSIVITAS PRANK GATE ==================== */
+@media (max-width: 480px) {
+  .prank-card {
+    padding: 2rem 1.5rem;
+    margin: 1rem;
+  }
+  .error-icon {
+    font-size: 3rem;
+  }
+  .error-code {
+    font-size: 1.5rem;
+  }
+  .verify-input {
+    font-size: 0.95rem;
+    padding: 0.9rem;
+  }
+}
+
+/* ==================== COLLAGE BACKGROUND (Scrapbook) ==================== */
+.collage-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.collage-photo {
+  position: absolute;
+  background: var(--text-cream);
+  border: 6px solid var(--bg-cream);
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  opacity: 0.85;
+  filter: sepia(0.15) saturate(1.1);
+  transition: transform 0.3s ease;
+}
+
+.collage-photo::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 4px;
+  background: linear-gradient(
+    135deg,
+    rgba(217, 119, 87, 0.12) 0%,
+    rgba(234, 179, 8, 0.08) 50%,
+    rgba(217, 119, 87, 0.06) 100%
+  );
+  z-index: -1;
+}
+
+.collage-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(217, 119, 87, 0.04) 10px,
+    rgba(217, 119, 87, 0.04) 20px
+  );
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+/* Apply inline custom properties for position, size, rotation */
+.collage-photo {
+  left: var(--x, 0);
+  top: var(--y, 0);
+  width: var(--w, 200px);
+  height: var(--h, 160px);
+  transform: rotate(var(--r, 0deg));
+}
+
+/* Mobile: smaller, fewer visible photos, softer opacity */
+@media (max-width: 768px) {
+  .collage-photo {
+    opacity: 0.6;
+    filter: sepia(0.1) saturate(1.05);
+  }
+}
+
+@media (max-width: 480px) {
+  .collage-photo {
+    opacity: 0.45;
+    filter: sepia(0.05) saturate(1);
   }
 }
