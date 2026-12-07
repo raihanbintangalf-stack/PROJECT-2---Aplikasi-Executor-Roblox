@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Surprise Birthday — Untukmu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-content">
+      <div class="lock-header">
+        <h1 class="lock-title">Untukmu,<br><span class="highlight">Hari Spesial</span></h1>
+        <p class="lock-subtitle">Masukkan PIN untuk membuka kenangan kami</p>
+      </div>
+      <div class="pin-display">
+        <div class="pin-dot" id="pin-dot-1"></div>
+        <div class="pin-dot" id="pin-dot-2"></div>
+        <div class="pin-dot" id="pin-dot-3"></div>
+        <div class="pin-dot" id="pin-dot-4"></div>
+      </div>
+      <p class="pin-hint">Hint: Tanggal spesial kita</p>
+      <div class="keypad">
+        <button class="key" data-digit="1">1</button>
+        <button class="key" data-digit="2">2</button>
+        <button class="key" data-digit="3">3</button>
+        <button class="key" data-digit="4">4</button>
+        <button class="key" data-digit="5">5</button>
+        <button class="key" data-digit="6">6</button>
+        <button class="key" data-digit="7">7</button>
+        <button class="key" data-digit="8">8</button>
+        <button class="key" data-digit="9">9</button>
+        <button class="key key-backspace" data-action="backspace">⌫</button>
+        <button class="key" data-digit="0">0</button>
+        <button class="key key-submit" data-action="submit">OK</button>
+      </div>
+      <p class="lock-error" id="lock-error" style="display: none;">PIN salah, coba lagi</p>
+    </div>
+  </div>
+  <audio id="bg-music" src="assets/lagu.mp3" loop></audio>
+  <main id="main-content" class="main-content" style="display: none; opacity: 0;">
+    <div class="floating-player" aria-label="Pemutar musik vinyl">
+      <div class="vinyl-record" id="vinyl" role="button" tabindex="0" aria-pressed="false">
+        <div class="vinyl-label"></div>
+        <div class="vinyl-needle"></div>
+      </div>
+      <button class="btn-play-pause" id="btn-play-pause" title="Play/Pause Musik">
+        <span class="play-icon">▶</span>
+        <span class="pause-icon">⏸</span>
+      </button>
+    </div>
+    <header class="hero">
+      <div class="hero-content">
+        <h2 class="hero-title">Selamat Ulang Tahun,<br>Cintaku 🤍</h2>
+        <p class="hero-subtitle">Kumpulan kenangan indah kita dalam satu scrapbook digital</p>
+      </div>
+    </header>
+    <section class="scrapbook" aria-label="Galeri kenangan">
+      <h2 class="scrapbook-title">Kenangan Kita</h2>
+      <div class="polaroid-grid">
+        <div class="polaroid-card" data-flippable style="--rotate: -3deg;">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <img src="https://placehold.co/300x400/d97757/faf6f0?text=Kenangan+1" alt="Kenangan 1" />
+              <div class="polaroid-caption">Hari pertama kita</div>
+            </div>
+            <div class="polaroid-back">
+              <p class="memory-text">Itu hari ketika segalanya berubah. Senyummu saat pertama kali bertemu masih terpaku dalam ingatanku.</p>
+              <p class="memory-date">14.02.2024</p>
+            </div>
+          </div>
+        </div>
+        <div class="polaroid-card" data-flippable style="--rotate: 2deg;">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <img src="https://placehold.co/300x400/eab308/1c1917?text=Kenangan+2" alt="Kenangan 2" />
+              <div class="polaroid-caption">Petualangan akhir pekan</div>
+            </div>
+            <div class="polaroid-back">
+              <p class="memory-text">Kemeja kotak-kotak dan kopi pagi di kampung. Semua terasa seperti dalam film.</p>
+              <p class="memory-date">05.05.2024</p>
+            </div>
+          </div>
+        </div>
+        <div class="polaroid-card" data-flippable style="--rotate: -1deg;">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <img src="https://placehold.co/300x400/1c1917/faf6f0?text=Kenangan+3" alt="Kenangan 3" />
+              <div class="polaroid-caption">Maling waktu di malam minggu</div>
+            </div>
+            <div class="polaroid-back">
+              <p class="memory-text">Menonton film sambil menikmati cokelat panas. Kamu yang tertidur di pundakku.</p>
+              <p class="memory-date">12.08.2024</p>
+            </div>
+          </div>
+        </div>
+        <div class="polaroid-card" data-flippable style="--rotate: 3deg;">
+          <div class="polaroid-inner">
+            <div class="polaroid-front">
+              <img src="https://placehold.co/300x400/d97757/faf6f0?text=Kenangan+4" alt="Kenangan 4" />
+              <div class="polaroid-caption">Surprise untukmu hari ini</div>
+            </div>
+            <div class="polaroid-back">
+              <p class="memory-text">Semua ini untukmu. Terima kasih telah ada dalam hidupku.</p>
+              <p class="memory-date">14.02.2025</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
